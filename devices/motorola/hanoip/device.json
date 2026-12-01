@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "vendor": "Motorola",
+  "marketing_name": "Moto G60",
+  "model": "XT2135-2",
+  "codename": "hanoip",
+  "soc": {
+    "vendor": "Qualcomm",
+    "name": "Snapdragon 732G",
+    "identifier": "SM7150-AC",
+    "architecture": "arm64"
+  },
+  "gpu": {
+    "vendor": "Qualcomm",
+    "name": "Adreno 618",
+    "metal_status": "not_implemented"
+  },
+  "target_ram_gib": 6,
+  "android_baseline": "12",
+  "reported_firmware_target": "S2RIS32.32-20-9-9-2-3",
+  "os_research_target": "Darwin 24 / iOS 18 generation",
+  "boot_method_preference": "fastboot boot (unverified; investigate first)",
+  "bluetooth_policy": "disabled_by_design",
+  "status": "research_scaffold",
+  "notes": [
+    "Verify all hardware fields on the exact handset.",
+    "This manifest does not assert that any driver or boot method works."
+  ]
+}
