@@ -1,0 +1,21 @@
+# Local build output and device reports
+/build/*
+!/build/.gitkeep
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# Local source checkouts and proprietary material
+/vendor/
+/upstream/
+*.ipsw
+*.dmg
+*.key
+*.p12
+*.mobileprovision
