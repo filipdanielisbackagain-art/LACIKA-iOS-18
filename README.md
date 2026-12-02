@@ -2,29 +2,43 @@
 
 **Experimental Darwin/XNU platform research for Motorola hardware.**
 
-LACIKA-iOS-18 investigates an authentic Apple Darwin/XNU kernel and, subject to technical and legal feasibility, an iOS 18-generation environment on the Motorola Moto G60 (XT2135-2, hanoip).
+LACIKA-iOS-18 investigates the feasibility of bringing an authentic Apple Darwin/XNU kernel and, subject to major technical and legal constraints, an iOS 18-generation environment to the Motorola Moto G60 (XT2135-2, `hanoip`).
 
-> **Current status: research scaffold.** This repository does not yet contain a ported XNU kernel, working device drivers, a bootloader implementation or a bootable iOS image.
+> **Current status: research scaffold with an initial Android hardware audit.** This repository does not contain a ported XNU kernel, working device drivers, a bootloader implementation or a bootable iOS image.
 
 This is not an Android launcher, theme, emulator or Android ROM. A successful XNU kernel boot would not by itself mean iOS userspace is working.
 
 ## Primary target
 
-| Item | Target |
+| Item | Observed / target value |
 |---|---|
 | Device | Motorola Moto G60 |
 | Model | XT2135-2 |
 | Codename | hanoip |
-| SoC | Qualcomm Snapdragon 732G / SM7150-AC (verify) |
-| GPU | Qualcomm Adreno 618 |
-| RAM | 6 GB configuration |
-| Android baseline | Android 12 |
-| Reported firmware | S2RIS32.32-20-9-9-2-3 |
-| Architecture | ARM64 |
+| Android baseline | Android 12 / SDK 31 |
+| Firmware fingerprint | `motorola/hanoip_retailenq/hanoip:12/S2RIS32.32-20-9-9-2-3/...` |
+| Firmware build | S2RIS32.32-20-9-9-2-3 |
+| CPU architecture | ARM64; 8 logical CPUs reported |
+| SoC properties | `ro.soc.model=SM7150`; `ro.board.platform=sm6150`; machine `SDMMAGPIE` |
+| GPU | Qualcomm Adreno 618; Android reports OpenGL ES 3.2 |
+| Memory | Approximately 5.51 GiB reported by `/proc/meminfo`; device configuration marketed as 6 GB |
+| Display | 1080 × 2460 reported by Android |
 | OS research target | Darwin 24 / iOS 18 generation |
-| Bluetooth | Disabled by project policy |
 
-All target values must be confirmed on the exact handset.
+The exact silicon part, WLAN chipset, display panel/controller, audio codec and several board-level components remain unidentified. See the [hardware audit](docs/HARDWARE_AUDIT.md) and [device evidence folder](devices/motorola/hanoip/hardware/README.md).
+
+## Hardware audit
+
+- [Hardware audit summary](docs/HARDWARE_AUDIT.md)
+- [Raw/normalized Android audit data](devices/motorola/hanoip/hardware/android-audit.json)
+- [Wi-Fi investigation](devices/motorola/hanoip/hardware/wifi.md)
+- [GPU investigation](devices/motorola/hanoip/hardware/gpu.md)
+- [Display and touch](devices/motorola/hanoip/hardware/display-touch.md)
+- [CPU and SoC](devices/motorola/hanoip/hardware/cpu-soc.md)
+- [Battery and power](devices/motorola/hanoip/hardware/power-battery.md)
+- [Audio — temporarily deferred](devices/motorola/hanoip/hardware/audio-deferred.md)
+
+**Important:** “Detected” or “confirmed” in these reports means observed through the stock Android 12 system on the target handset. It does not mean that XNU has a driver for the component or that the component works under LACIKA-iOS-18.
 
 ## Development host
 
@@ -79,4 +93,4 @@ Audit exact revisions, supported architectures, build instructions and licenses 
 - Keep a tested stock recovery path.
 - Do not redistribute proprietary Apple firmware, restore images, private keys, certificates or copyrighted iOS binaries.
 
-**Honest status:** This repository does not claim successful kernel compilation, boot, graphics acceleration, Wi-Fi, audio, battery reporting, charging, touch input, Metal support or iOS userspace operation.
+**Honest status:** No kernel compilation or boot has been demonstrated. No native XNU Wi-Fi, GPU, display, touch, audio, battery or charging driver is implemented. No Metal support or iOS userspace operation is claimed.

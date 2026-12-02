@@ -1,0 +1,73 @@
+{
+  "audit_schema_version": 1,
+  "device": {
+    "vendor": "Motorola",
+    "model": "XT2135-2",
+    "codename": "hanoip",
+    "android_release": "12",
+    "sdk": 31,
+    "firmware": "S2RIS32.32-20-9-9-2-3"
+  },
+  "cpu_soc": {
+    "architecture": "AArch64",
+    "logical_processors": 8,
+    "abi_list": "arm64-v8a,armeabi-v7a,armeabi",
+    "ro_soc_model": "SM7150",
+    "ro_board_platform": "sm6150",
+    "soc_machine": "SDMMAGPIE",
+    "ro_hardware": "qcom",
+    "mem_total_kib": 5779244,
+    "mem_available_kib_at_audit": 1551724
+  },
+  "gpu": {
+    "name": "Adreno 618",
+    "vendor": "Qualcomm",
+    "opengl_es": "3.2",
+    "android_driver": "V@0502.0",
+    "android_driver_date": "2022-01-22",
+    "ro_opengles_version_decimal": 196610
+  },
+  "display_touch": {
+    "physical_resolution": [1080, 2460],
+    "touch_controller_label": "ILITEK_TDDI",
+    "touch_x_range": [0, 1079],
+    "touch_y_range": [0, 2459],
+    "multitouch_slots": 10
+  },
+  "wifi": {
+    "interfaces": {
+      "wlan0": "UP/LOWER_UP",
+      "p2p0": "present, down"
+    },
+    "platform_parent": "18800000.qcom,icnss",
+    "platform_driver": "icnss",
+    "loaded_kernel_module_name": "wlan",
+    "vendor_module_filename_observed": "qca_cld3_wlan.ko",
+    "android_driver_version": "5.2.022.9Z",
+    "firmware_version": "3.2.2.0.947.6",
+    "firmware_hardware_version": "40090000",
+    "exact_chipset": null
+  },
+  "battery": {
+    "status": "CHARGING",
+    "health": "GOOD",
+    "present": true,
+    "level_percent": 94,
+    "voltage_mv": 4428,
+    "temperature_tenths_c": 262,
+    "technology": "Li-ion",
+    "cycle_count": 738,
+    "charge_counter_uah": 4494490,
+    "full_charge_capacity_uah": 4939000,
+    "design_capacity_uah": 6174000,
+    "usb_powered": true,
+    "ac_powered": false,
+    "wireless_powered": false
+  },
+  "audio": {
+    "routes": ["AUDIO_DEVICE_OUT_SPEAKER", "AUDIO_DEVICE_IN_BUILTIN_MIC", "AUDIO_DEVICE_OUT_WIRED_HEADPHONE"],
+    "codec": null,
+    "investigation_status": "temporarily_deferred"
+  },
+  "evidence_scope": "Read-only Android 12 observations; not proof of native XNU support."
+}
