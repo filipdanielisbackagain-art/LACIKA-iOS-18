@@ -25,9 +25,16 @@ The public HakiOS repository is useful research, but its current `common` branch
 
 The HakiOS branch is therefore a source of design ideas and porting research only until its XNU version, patches, build scripts, device support and license obligations are reconciled with the Darwin 24 target.
 
-## Codespaces implications
+## Codespaces environment
 
-GitHub Codespaces runs the development environment in a Linux container on a virtual machine. Machine sizes and included usage vary. A Codespace can host source inspection and Linux builds, but it does not provide Apple's Xcode or a macOS SDK by default.
+This repository now includes:
+
+- `.devcontainer/devcontainer.json`: Ubuntu 24.04-based Codespaces environment.
+- `scripts/codespaces-preflight.sh`: read-only inventory of host OS, CPU, memory, disk and available compiler/build tools.
+
+When a Codespace is created, the preflight runs automatically. It does **not** install packages, download source, compile a kernel, create an image or touch a phone. Review its output before selecting any heavy build dependencies.
+
+GitHub Codespaces runs a Linux container on a virtual machine. Machine sizes and included usage vary. A Codespace can host source inspection and Linux builds, but it does not provide Apple's Xcode or a macOS SDK by default.
 
 Before a full kernel build, establish all of the following:
 
