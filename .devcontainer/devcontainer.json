@@ -1,0 +1,5 @@
+{
+  "name": "LACIKA-iOS-18 Linux Research",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "postCreateCommand": "bash scripts/codespaces-preflight.sh"
+}
