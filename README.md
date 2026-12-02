@@ -4,7 +4,7 @@
 
 LACIKA-iOS-18 investigates the feasibility of bringing an authentic Apple Darwin/XNU kernel and, subject to major technical and legal constraints, an iOS 18-generation environment to the Motorola Moto G60 (XT2135-2, `hanoip`).
 
-> **Current status: research scaffold with an initial Android hardware audit.** This repository does not contain a ported XNU kernel, working device drivers, a bootloader implementation or a bootable iOS image.
+> **Current status: research scaffold with an initial Android hardware audit and a pinned Darwin 24 source baseline.** This repository does not contain a ported XNU kernel, working device drivers, a bootloader implementation or a bootable iOS image.
 
 This is not an Android launcher, theme, emulator or Android ROM. A successful XNU kernel boot would not by itself mean iOS userspace is working.
 
@@ -44,7 +44,7 @@ The exact silicon part, WLAN chipset, display panel/controller, audio codec and 
 
 - Windows 10 or Windows 11 for project management and device inspection.
 - Git, Python 3.11+, Android SDK Platform Tools (ADB and Fastboot).
-- A supported Linux environment may be required by the selected XNU/HakiOS toolchain. WSL2 is possible, not guaranteed.
+- GitHub Codespaces/Linux is being evaluated for reproducible source builds. It does not provide Apple's Xcode/macOS SDK by default; see the [Codespaces build audit](docs/CODESPACES_BUILD_AUDIT.md).
 
 ## Documentation
 
@@ -53,6 +53,7 @@ The exact silicon part, WLAN chipset, display panel/controller, audio codec and 
 - [Roadmap](ROADMAP.md)
 - [Safety and recovery](docs/SAFETY.md)
 - [Build and inspection guide](docs/BUILDING.md)
+- [Codespaces and upstream build audit](docs/CODESPACES_BUILD_AUDIT.md)
 - [XNU source audit](docs/XNU.md)
 - [Boot-chain investigation](docs/BOOT.md)
 - [Driver development plan](docs/DRIVERS.md)
@@ -80,10 +81,10 @@ The generated report is local and may contain device-identifying information. Re
 
 ## Upstream references
 
-- [Apple XNU source](https://github.com/apple-oss-distributions/xnu)
+- [Apple XNU source — Darwin 24 baseline tag](https://github.com/apple-oss-distributions/xnu/tree/xnu-11215.1.10)
 - [HakiOS reference project](https://github.com/oosexgang/hakios-xnu-kernel)
 
-Audit exact revisions, supported architectures, build instructions and licenses before importing source. Do not assume a source revision supports Darwin 24 or this Qualcomm platform without evidence.
+HakiOS is a useful research reference, but its currently audited branch targets XNU 12377 / Darwin 26-27 and does not directly match this project's Darwin 24 baseline or the Moto G60 SoC. See the source audit before using any of its code.
 
 ## Safety
 
